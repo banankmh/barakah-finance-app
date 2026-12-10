@@ -38,6 +38,7 @@ jobs:
           node --check src/features/supply-orders/domain/validation.js
           node --check src/features/supply-orders/domain/audit-diff.js
           node --check src/features/supply-orders/supply-audit-v43.js
+          node --check src/features/supply-orders/domain/concurrency.js
           node --test tests/*.test.cjs
 
       - name: Check required application files

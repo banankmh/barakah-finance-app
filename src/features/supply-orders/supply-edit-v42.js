@@ -6,14 +6,15 @@
   let selectedItemId = null;
   let selectedBatchId = null;
 
-  async function updateRecord(table, recordId, changes) {
+  async function updateRecord(table, recordId, changes, expectedRevision) {
     if (!isEditable()) {
       throw Error('لا تملكين صلاحية تعديل هذه المساحة');
     }
 
     const query = new URLSearchParams({
       id: 'eq.' + recordId,
-      workspace_id: 'eq.' + workspace()
+      workspace_id: 'eq.' + workspace(),
+      revision: BarakahSupplyConcurrency.revisionFilter(expectedRevision)
     });
 
     const result = await api('/rest/v1/' + table + '?' + query, {
@@ -23,7 +24,7 @@
     });
 
     if (!Array.isArray(result) || result.length !== 1) {
-      throw Error('لم يتم تحديث السجل. تحققي من الصلاحيات.');
+      throw Error('السجل تغيّر أو لم تعد لديك صلاحية تعديله. حدّثي الصفحة قبل المحاولة.');
     }
 
     return result[0];
@@ -37,6 +38,8 @@
         .find(x => x.id === selectedItemId);
 
       if (!item) throw Error('الصنف غير موجود');
+      const openedRevision =
+        BarakahSupplyConcurrency.expectedRevision(item.revision);
 
       return {
         title: 'تعديل صنف التوريد',
@@ -61,7 +64,7 @@
             planned_quantity: v.planned,
             delivered_quantity: v.delivered,
             selling_unit_price: v.sellingPrice
-          });
+          }, openedRevision);
         }
       };
     }
@@ -71,6 +74,8 @@
         .find(x => x.id === selectedBatchId);
 
       if (!batch) throw Error('دفعة الشراء غير موجودة');
+      const openedBatchRevision =
+        BarakahSupplyConcurrency.expectedRevision(batch.revision);
 
       return {
         title: 'تعديل دفعة شراء',
@@ -96,7 +101,7 @@
             quantity: v.quantity,
             purchase_unit_price: v.unitPrice,
             receipt_ref: values.receipt_ref || null
-          });
+          }, openedBatchRevision);
         }
       };
     }
