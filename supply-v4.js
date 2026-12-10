@@ -71,11 +71,11 @@ function supplyProfitPage() {
             data-action="editSupplyItem" data-id="${item.id}">
             تعديل الصنف
           </button>` : ''}
-          <button class="btn primary"
+          ${isEditable() ? `<button class="btn primary"
             data-action="supplyBatch"
             data-item="${item.id}">
             + دفعة شراء
-          </button>
+          </button>` : ''}
         </div>
 
         <div class="stats">
@@ -120,9 +120,9 @@ function supplyProfitPage() {
   return `
     <div class="section-header">
       <h2>أصناف طلبات التوريد</h2>
-      <button class="btn primary" data-action="supplyItem">
+      ${isEditable() ? `<button class="btn primary" data-action="supplyItem">
         + إضافة صنف
-      </button>
+      </button>` : ''}
     </div>
     <div class="notice">
       لكل صنف سعر بيع مستقل. يمكنك تسجيل عدة دفعات شراء
