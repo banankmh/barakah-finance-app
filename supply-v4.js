@@ -164,12 +164,8 @@ editorSchema = function (action) {
 
         if (!project) throw Error('اختاري مشروعًا صحيحًا');
 
-        const planned = Number(v.planned_quantity);
-        const delivered = Number(v.delivered_quantity);
-
-        if (planned <= 0 || delivered > planned) {
-          throw Error('راجعي الكمية المطلوبة والموردة');
-        }
+        const { planned, delivered, sellingPrice } =
+          BarakahSupplyValidation.validateItem(v);
 
         return insert('supply_order_items', {
           workspace_id: ws,
@@ -178,7 +174,7 @@ editorSchema = function (action) {
           unit: v.unit,
           planned_quantity: planned,
           delivered_quantity: delivered,
-          selling_unit_price: Number(v.selling_unit_price),
+          selling_unit_price: sellingPrice,
           currency: project.currency,
           created_by: state.session.user.id
         });
@@ -210,24 +206,16 @@ editorSchema = function (action) {
 
         if (!item) throw Error('لم يتم العثور على الصنف');
 
-        const quantity = Number(v.quantity);
-        const unitPrice = Number(v.purchase_unit_price);
-
-        if (!Number.isFinite(quantity) || quantity <= 0) {
-          throw Error('الكمية يجب أن تكون أكبر من صفر');
-        }
-
-        if (!Number.isFinite(unitPrice) || unitPrice < 0) {
-          throw Error('سعر الشراء يجب أن يكون صفرًا أو أكبر');
-        }
+        const { quantity, unitPrice } =
+          BarakahSupplyValidation.validateBatch(v);
 
         return insert('supply_purchase_batches', {
           workspace_id: ws,
           order_item_id: item.id,
           supplier_id: v.supplier_id || null,
           purchased_on: v.purchased_on,
-          quantity: Number(v.quantity),
-          purchase_unit_price: Number(v.purchase_unit_price),
+          quantity,
+          purchase_unit_price: unitPrice,
           currency: item.currency,
           receipt_ref: v.receipt_ref || null,
           created_by: state.session.user.id

@@ -1,11 +1,12 @@
 
-const CACHE = 'barakah-shell-v4';
+const CACHE = 'barakah-shell-v4-1';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './supply-v4.js',
+  './src/features/supply-orders/domain/validation.js',
   './src/features/supply-orders/domain/profit.js',
   './manifest.webmanifest',
   './icon.svg'
