@@ -50,6 +50,10 @@ function supplyProfitPage() {
         ${escapeHTML(nameOf(parties, batch.supplier_id))} —
         ${Number(batch.quantity)} ×
         ${money(batch.purchase_unit_price, batch.currency)}
+        ${isEditable() ? `<button class="btn"
+          data-action="editSupplyBatch" data-id="${batch.id}">
+          تعديل الدفعة
+        </button>` : ''}
       </div>
     `).join('');
 
@@ -63,6 +67,10 @@ function supplyProfitPage() {
               — ${escapeHTML(item.currency)}
             </small>
           </div>
+          ${isEditable() ? `<button class="btn"
+            data-action="editSupplyItem" data-id="${item.id}">
+            تعديل الصنف
+          </button>` : ''}
           <button class="btn primary"
             data-action="supplyBatch"
             data-item="${item.id}">
