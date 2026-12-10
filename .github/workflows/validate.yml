@@ -31,7 +31,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
-          node --check supply-v4.js\n          node --check src/features/supply-orders/supply-edit-v42.js
+          node --check supply-v4.js
+          node --check src/features/supply-orders/supply-edit-v42.js
           node --check sw.js
           node --check src/features/supply-orders/domain/profit.js
           node --check src/features/supply-orders/domain/validation.js
