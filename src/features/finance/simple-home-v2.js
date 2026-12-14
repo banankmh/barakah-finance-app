@@ -106,7 +106,9 @@
         </div>
 
         ${state.workspace?.kind === 'work' && imdad ? `
-          <section class="bh-imdad">
+          <section class="bh-followups">
+            <h2>متابعة ومراجعة</h2>
+            <section class="bh-imdad">
             <div>
               <h3>مؤسسة إمداد — فراس</h3>
               <p>
@@ -114,7 +116,7 @@
                 <strong>${e(imdadValue)}</strong>
               </p>
               <small>
-                قيد المراجعة، غير مسجل كدين معتمد.
+                مسجل كالتزام قيد المراجعة، ولم يُعتمد نهائيًا.
               </small>
             </div>
             <button type="button" class="btn"
@@ -122,22 +124,8 @@
               كشف التفاصيل
             </button>
           </section>
+          </section>
         ` : ''}
-
-        <div class="bh-actions">
-          <button type="button" class="btn"
-            data-pagegoto="transactions">
-            الحركات المالية
-          </button>
-          <button type="button" class="btn"
-            data-pagegoto="obligations">
-            كل الديون
-          </button>
-          <button type="button" class="btn"
-            data-pagegoto="reports">
-            التقارير
-          </button>
-        </div>
       </div>
     `;
   }
@@ -185,6 +173,8 @@
       overflow-wrap:anywhere}
     .bh-card small,.bh-imdad small{color:#718b88}
     .bh-card button{justify-self:start}
+    .bh-followups{display:grid;gap:12px}
+    .bh-followups h2{font-size:19px;margin:4px 0 0}
     .bh-imdad{display:flex;justify-content:space-between;
       gap:16px;align-items:center;flex-wrap:wrap;
       padding:20px;border:1px solid #e0e9e6;

@@ -1,9 +1,12 @@
 
-const CACHE = 'barakah-reports-pagination-v48';
+const CACHE = 'barakah-arabic-v491';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
+  './src/features/ui/unified-navigation-v49.js',
+  './src/features/ui/fixed-sidebar-v49.css',
+  './src/features/ui/typography-v491.css',
   './app.js',
   './src/features/finance/reports-pagination-v48.js',
   './src/features/ui/simple-actions-v1.js',
