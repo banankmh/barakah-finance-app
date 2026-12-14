@@ -1,11 +1,11 @@
 'use strict';
 
 (() => {
-  titleMap.financialOverview = 'الملخص المالي المتقدم';
+  titleMap.financialOverview = 'ملخص فلوسنا';
 
   const nav = document.createElement('button');
   nav.dataset.page = 'financialOverview';
-  nav.innerHTML = '▥ <span>الملخص المالي المتقدم</span>';
+  nav.innerHTML = '▥ <span>ملخص فلوسنا</span>';
 
   const reportsNav = document.querySelector(
     '#nav button[data-page="reports"]'
@@ -41,6 +41,24 @@
 
     const content = currencies.map(currency => {
       const summary = BarakahFinancialSummary.calculate(data, currency);
+      const matching = BarakahReconciliation.analyse(data, currency);
+      const matchingDetails = matching.issues.slice(0, 20).map(issue =>
+        `<p class="muted">${escapeHTML(issue.message)} — ${escapeHTML(issue.ref)}</p>`
+      ).join('');
+      const matchingView = `
+        <h3>فحص الدفعات والديون</h3>
+        <p>دفعات مرتبطة بديون: ${matching.settlementCount}</p>
+        <p>فلوس دخلت أو طلعت بدون ربط بدين:
+          ${matching.unlinked}
+        </p>
+        <p>أمور تحتاج انتباه: ${matching.issues.length}</p>
+        ${matchingDetails}
+        ${matching.issues.length > 20
+          ? '<p class="muted">توجد ملاحظات إضافية غير معروضة.</p>' : ''}
+        <p class="muted tiny">
+          الحركات غير المرتبطة ليست خطأ بالضرورة؛
+          فقد تكون مصروفات أو إيرادات عادية.
+        </p>`;
 
       const stat = (label, value) => `
         <div class="stat">
@@ -53,9 +71,9 @@
       const supply = state.workspace?.kind === 'work'
         ? `<h3>التوريدات — تقديرات غير نقدية</h3>
           <div class="stats">
-            ${stat('قيمة البيع التقديرية', summary.supplyRevenue)}
-            ${stat('تكلفة جميع دفعات الشراء المسجلة', summary.supplyPurchases)}
-            ${stat('الربح الإجمالي التقديري', summary.estimatedProfit)}
+            ${stat('قيمة البضاعة بسعر البيع', summary.supplyRevenue)}
+            ${stat('تكلفة شراء البضاعة', summary.supplyPurchases)}
+            ${stat('الربح المبدئي', summary.estimatedProfit)}
           </div>
           ${summary.incomplete
             ? `<p class="muted">هناك ${summary.incomplete} صنف بتكلفة غير مكتملة.</p>`
@@ -69,18 +87,19 @@
       return `
         <section class="panel" style="margin-bottom:16px">
           <h2>العملة: ${escapeHTML(currency)}</h2>
-          <h3>الأرصدة والحركات النقدية</h3>
+          <h3>الفلوس اللي دخلت وطلعت</h3>
           <div class="stats">
-            ${stat('إجمالي الأرصدة الافتتاحية', summary.opening)}
-            ${stat('الحركات الواردة', summary.cashIn)}
-            ${stat('الحركات الصادرة', summary.cashOut)}
-            ${stat('الرصيد المحسوب', summary.cashBalance)}
+            ${stat('رصيد البداية', summary.opening)}
+            ${stat('فلوس دخلت', summary.cashIn)}
+            ${stat('فلوس طلعت', summary.cashOut)}
+            ${stat('الرصيد حسب السجلات', summary.cashBalance)}
           </div>
-          <h3>الديون والمستحقات</h3>
+          <h3>الفلوس إلنا وعلينا</h3>
           <div class="stats">
-            ${stat('المستحق لكم', summary.receivables)}
-            ${stat('المستحق عليكم', summary.payables)}
+            ${stat('فلوس إلنا عند الناس', summary.receivables)}
+            ${stat('فلوس علينا للناس', summary.payables)}
           </div>
+          ${matchingView}
           ${supply}
           ${summary.warnings.length
             ? '<p class="notice warn">تحذير: توجد تسويات تتجاوز مبلغ المستحق.</p>'
@@ -90,7 +109,7 @@
 
     return `
       <div class="section-header">
-        <h2>الملخص المالي المتقدم</h2>
+        <h2>ملخص فلوسنا</h2>
       </div>
       <div class="notice">
         يعرض القيم المسجلة في مساحة العمل الحالية فقط،

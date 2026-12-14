@@ -2,11 +2,11 @@
 
 // Read-only supply audit history. Permissions enforced by Supabase RLS.
 (() => {
-  titleMap.supplyAudit = 'سجل تعديلات التوريد';
+  titleMap.supplyAudit = 'مين غيّر الأسعار؟';
 
   const nav = document.createElement('button');
   nav.dataset.page = 'supplyAudit';
-  nav.innerHTML = '◷ <span>سجل تعديلات التوريد</span>';
+  nav.innerHTML = '◷ <span>مين غيّر الأسعار؟</span>';
   supplyNav.after(nav);
 
   // Open the audit page when the navigation button is clicked.
@@ -70,8 +70,8 @@
         : (item?.item_name || 'دفعة شراء');
 
       const typeLabel = entry.source_table === 'supply_order_items'
-        ? 'تعديل صنف'
-        : 'تعديل دفعة شراء';
+        ? 'تعديل بضاعة'
+        : 'تعديل عملية شراء';
 
       const actor = entry.actor_id === state.session?.user?.id
         ? 'أنتِ'
@@ -100,26 +100,26 @@
               <small>${escapeHTML(date)} | المستخدم: ${escapeHTML(actor)}</small>
             </div>
           </div>
-          ${details || '<p class="muted">لا توجد تغييرات في الحقول المعروضة.</p>'}
+          ${details || '<p class="muted">ما في تغييرات ظاهرة.</p>'}
         </article>
       `;
     }).join('');
 
     return `
       <div class="section-header">
-        <h2>سجل تعديلات التوريد</h2>
+        <h2>مين غيّر الأسعار؟</h2>
         <button class="btn" type="button" id="auditReload">
-          تحديث السجل
+          تحديث القائمة
         </button>
       </div>
       <div class="notice">
         يعرض آخر 100 تعديل في مساحة العمل الحالية، للقراءة فقط.
         لا يمكن تعديل سجل التدقيق من هذه الصفحة.
       </div>
-      ${audit.loading ? '<div class="panel">جارٍ تحميل السجل...</div>' : ''}
+      ${audit.loading ? '<div class="panel">جارٍ تحميل التعديلات...</div>' : ''}
       ${audit.error ? `<div class="panel empty">${escapeHTML(audit.error)}</div>` : ''}
       ${!audit.loading && !audit.error
-        ? entries || '<div class="panel empty">لا توجد تعديلات مسجلة.</div>'
+        ? entries || '<div class="panel empty">لسه ما في تعديلات.</div>'
         : ''}
     `;
   }

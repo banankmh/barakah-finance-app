@@ -41,6 +41,9 @@ jobs:
           node --check src/features/supply-orders/domain/concurrency.js
           node --check src/features/supply-orders/domain/financial-summary.js
           node --check src/features/supply-orders/financial-overview-v45.js
+          node --check src/features/supply-orders/domain/reconciliation.js
+          node --check src/features/finance/payment-link-validation.js
+          node --check src/features/finance/payment-link-v452.js
           node --test tests/*.test.cjs
 
       - name: Check required application files

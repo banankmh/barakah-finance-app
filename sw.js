@@ -1,10 +1,17 @@
 
-const CACHE = 'barakah-shell-v4-5';
+const CACHE = 'barakah-reports-pagination-v48';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './src/features/finance/reports-pagination-v48.js',
+  './src/features/ui/simple-actions-v1.js',
+  './src/features/ui/navigation-v1.js',
+  './src/features/finance/banking-ui-v3.js',
+  './src/features/finance/simple-home-v2.js',
+  './src/features/finance/dashboard-review-v1.js',
+  './src/features/finance/import-review.js',
   './supply-v4.js',
   './src/features/supply-orders/supply-edit-v42.js',
   './src/features/supply-orders/domain/concurrency.js',
@@ -12,7 +19,10 @@ const ASSETS = [
   './src/features/supply-orders/supply-audit-v43.js',
   './src/features/supply-orders/domain/validation.js',
   './src/features/supply-orders/domain/profit.js',
+  './src/features/finance/payment-link-validation.js',
+  './src/features/finance/payment-link-v452.js',
   './src/features/supply-orders/domain/financial-summary.js',
+  './src/features/supply-orders/domain/reconciliation.js',
   './src/features/supply-orders/financial-overview-v45.js',
   './manifest.webmanifest',
   './icon.svg'

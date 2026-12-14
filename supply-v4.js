@@ -4,12 +4,12 @@
 // BARAKAH V4 — Supply Orders & Purchase Batches
 // Works with existing app.js and Supabase tables.
 
-titleMap.supply = 'أصناف التوريد والأرباح';
+titleMap.supply = 'البضاعة والأرباح';
 tables.push('supply_order_items', 'supply_purchase_batches');
 
 const supplyNav = document.createElement('button');
 supplyNav.dataset.page = 'supply';
-supplyNav.innerHTML = '▤ <span>أصناف التوريد والأرباح</span>';
+supplyNav.innerHTML = '▤ <span>البضاعة والأرباح</span>';
 
 const projectsNav = document.querySelector(
   '#nav button[data-page="projects"]'
@@ -69,33 +69,33 @@ function supplyProfitPage() {
           </div>
           ${isEditable() ? `<button class="btn"
             data-action="editSupplyItem" data-id="${item.id}">
-            تعديل الصنف
+            تعديل البضاعة
           </button>` : ''}
           ${isEditable() ? `<button class="btn primary"
             data-action="supplyBatch"
             data-item="${item.id}">
-            + دفعة شراء
+            + عملية شراء
           </button>` : ''}
         </div>
 
         <div class="stats">
           <div class="stat">
-            <span class="tag">الكمية الموردة</span>
+            <span class="tag">الكمية اللي سلمناها</span>
             <strong>${delivered}</strong>
           </div>
           <div class="stat">
-            <span class="tag">تكلفة الوحدة المرجحة</span>
+            <span class="tag">متوسط تكلفة القطعة</span>
             <strong>
               ${average === null ? 'غير متوفرة' :
                 money(average, item.currency)}
             </strong>
           </div>
           <div class="stat">
-            <span class="tag">قيمة البيع</span>
+            <span class="tag">قيمة البضاعة بسعر البيع</span>
             <strong>${money(revenue, item.currency)}</strong>
           </div>
           <div class="stat">
-            <span class="tag">الربح الإجمالي التقديري</span>
+            <span class="tag">الربح المبدئي</span>
             <strong>
               ${profit === null ? 'تكلفة غير مكتملة' :
                 money(profit, item.currency)}
@@ -103,14 +103,14 @@ function supplyProfitPage() {
           </div>
         </div>
 
-        <h3>دفعات الشراء</h3>
+        <h3>مرات شراء البضاعة</h3>
         ${batchDetails || '<p>لا توجد دفعات شراء مسجلة.</p>'}
 
         ${item.is_nonprofit ?
           '<p class="muted">هذا الصنف محدد كبند بدون ربح.</p>' : ''}
 
         <p class="muted tiny">
-          هذا تقدير للربح الإجمالي، ولا يشمل المصاريف
+          هذا ربح مبدئي، ولا يشمل المصاريف
           الإضافية أو حساب التحصيلات النقدية.
         </p>
       </div>
@@ -119,9 +119,9 @@ function supplyProfitPage() {
 
   return `
     <div class="section-header">
-      <h2>أصناف طلبات التوريد</h2>
+      <h2>البضاعة اللي بنشتغل فيها</h2>
       ${isEditable() ? `<button class="btn primary" data-action="supplyItem">
-        + إضافة صنف
+        + إضافة بضاعة
       </button>` : ''}
     </div>
     <div class="notice">
@@ -131,7 +131,7 @@ function supplyProfitPage() {
     ${rows || `
       <div class="panel empty">
         لا توجد أصناف بعد. أنشئي مشروع توريد أولًا،
-        ثم اضغطي إضافة صنف.
+        ثم اضغطي إضافة بضاعة.
       </div>
     `}
   `;
@@ -151,18 +151,18 @@ editorSchema = function (action) {
 
   if (action === 'supplyItem') {
     return {
-      title: 'إضافة صنف توريد',
+      title: 'إضافة بضاعة توريد',
       fields: [
         field('project_id', 'طلب التوريد', 'select',
           options(list('projects'), 'اختاري المشروع').slice(1)),
         field('item_name', 'اسم الصنف'),
         field('unit', 'الوحدة', 'text', null,
           { default: 'قطعة' }),
-        field('planned_quantity', 'الكمية المطلوبة',
+        field('planned_quantity', 'الكمية المطلوبة منّا',
           'number', null, { step: '0.001' }),
-        field('delivered_quantity', 'الكمية الموردة',
+        field('delivered_quantity', 'الكمية اللي سلمناها',
           'number', null, { default: '0', step: '0.001' }),
-        field('selling_unit_price', 'سعر بيع الوحدة',
+        field('selling_unit_price', 'سعر بيع القطعة',
           'number', null, { step: '0.01' })
       ],
       save: async v => {
@@ -194,7 +194,7 @@ editorSchema = function (action) {
     const itemId = window.barakahSelectedSupplyItem;
 
     return {
-      title: 'تسجيل دفعة شراء',
+      title: 'تسجيل عملية شراء',
       fields: [
         field('purchased_on', 'تاريخ الشراء', 'date',
           null, { default: iso() }),
@@ -202,7 +202,7 @@ editorSchema = function (action) {
           options(list('parties')), { required: false }),
         field('quantity', 'الكمية المشتراة', 'number',
           null, { step: '0.001' }),
-        field('purchase_unit_price', 'سعر شراء الوحدة',
+        field('purchase_unit_price', 'سعر شراء القطعة',
           'number', null, { step: '0.01' }),
         field('receipt_ref', 'رقم الفاتورة', 'text',
           null, { required: false })

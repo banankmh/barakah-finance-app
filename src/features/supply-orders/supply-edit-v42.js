@@ -42,17 +42,17 @@
         BarakahSupplyConcurrency.expectedRevision(item.revision);
 
       return {
-        title: 'تعديل صنف التوريد',
+        title: 'تعديل البضاعة',
         fields: [
           field('item_name', 'اسم الصنف', 'text', null,
             { default: item.item_name }),
           field('unit', 'الوحدة', 'text', null,
             { default: item.unit }),
-          field('planned_quantity', 'الكمية المطلوبة', 'number',
+          field('planned_quantity', 'الكمية المطلوبة منّا', 'number',
             null, { default: item.planned_quantity, step: '0.001' }),
-          field('delivered_quantity', 'الكمية الموردة', 'number',
+          field('delivered_quantity', 'الكمية اللي سلمناها', 'number',
             null, { default: item.delivered_quantity, step: '0.001' }),
-          field('selling_unit_price', 'سعر بيع الوحدة', 'number',
+          field('selling_unit_price', 'سعر بيع القطعة', 'number',
             null, { default: item.selling_unit_price, step: '0.01' })
         ],
         save: async values => {
@@ -78,16 +78,16 @@
         BarakahSupplyConcurrency.expectedRevision(batch.revision);
 
       return {
-        title: 'تعديل دفعة شراء',
+        title: 'تعديل عملية شراء',
         fields: [
           field('purchased_on', 'تاريخ الشراء', 'date',
             null, { default: batch.purchased_on }),
           field('supplier_id', 'المورد', 'select',
             options(list('parties')),
             { default: batch.supplier_id || '', required: false }),
-          field('quantity', 'الكمية المشتراة', 'number',
+          field('quantity', 'كم اشترينا؟', 'number',
             null, { default: batch.quantity, step: '0.001' }),
-          field('purchase_unit_price', 'سعر شراء الوحدة', 'number',
+          field('purchase_unit_price', 'سعر شراء القطعة', 'number',
             null, { default: batch.purchase_unit_price, step: '0.01' }),
           field('receipt_ref', 'رقم الفاتورة', 'text',
             null, { default: batch.receipt_ref || '', required: false })
