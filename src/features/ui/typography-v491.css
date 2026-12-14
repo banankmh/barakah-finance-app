@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+body, button, input, select, textarea {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+body {
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, strong {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.bh-home h2 {
+  font-weight: 800;
+}
+
+.bh-card strong,
+.bh-safe strong {
+  font-weight: 800;
+}
+
+.bh-followups h2 {
+  font-weight: 800;
+}
